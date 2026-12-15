@@ -1,0 +1,54 @@
+EVERYTHING US - VERSION 2 (graph page + changes after v1)
+=============================================================
+Read together with everything-us_v1.txt (design system, landing page, birthday page, hosting). v2 = only what changed or was added after v1. I will keep adding new items to this file.
+
+START-OF-SESSION PROMPT (paste with both files):
+"This is my 'Everything Us' static GitHub Pages site (pastel pink/lavender, Fredoka + Shrikhand, accent #ff5c9a). Follow the v1 design system exactly. Build on v2. Verify any GitHub/technical facts by search, no guessing, keep answers crisp, change only what I ask, give me downloadable files."
+
+1. NEW PAGE: GRAPHS OF US  (file us.html -> upload as us/index.html, URL /us/)
+- Same look as the rest (gradient, floating 💗💕✨🌸, Fredoka body, noindex meta, tab title "Everything Us 💖", dark mode).
+- Top-left link "← Home" (accent, 600, 17px) -> ../
+- H1 "Graphs of Us": Shrikhand 40px, accent pink, text-shadow 3px 3px 0 rgba(122,46,110,.35).
+- Tabs (pill buttons, Fredoka 600 16px, 3px accent border; active = accent fill + white text):
+    Tab 1 (active): "💖 K’s Adoration"      (K stays as "K" - decided, no need to define it)
+    Tab 2: "more soon…" (disabled, dashed, 50% opacity) - placeholder for future graphs.
+- Card (same style as v1: dashed accent border, radius 32px, padding 20px 14px 22px).
+- Inside card, top to bottom:
+    h2 "Adoration Over Time" (24px)
+    chip: "a = f(t)  ·  da/dt > 0  ·  t in days" (pill, background rgba(255,92,154,.14), 15px)
+    legend: short pink line + "Adoration" (muted, 15px)
+    the chart (SVG)
+  Removed on request (do not re-add unless asked): live readout "Day x → adoration ≈ y 💖", slider "Slide to travel through time ⏳", note "Always going up, never down 📈💖".
+
+2. GRAPH SPEC - "K's Adoration"
+- Meaning: a = adoration, t = time in DAYS, a = f(t), with da/dt > 0 (always increasing).
+- Reference: my screenshot "Adoration Over Time" (dark card, blue line, legend "Adoration", y-label "Adoration (a)", x-label "Time (t)", y ticks -10…20 by 5, x ticks 0…8, marker "(t, f(t))" at t=6 ≈ 14.7, curve starting at origin). We reproduced its structure in our pastel style.
+- Version history of the curve:
+    a) first built convex, fitted to the screenshot: f(t) ≈ 1.1·t^1.45 (≈3 at t=2, 8.2 at 4, 14.8 at 6, 22.4 at 8).
+    b) CURRENT: straight line through the origin (not convex), a = f(t) = K·t, drawn at 60° from the x-axis as it looks on screen. K ≈ 6.6 adoration/day (K = tan60° × px-per-day ÷ px-per-unit-a, computed in code). Line leaves the top of the chart at about t ≈ 3.4 days.
+  Interpretation note: I wrote "about 60% from the x axis" and Claude read it as 60 DEGREES (on-screen angle). Alternative if wrong: data slope tan60° ≈ 1.73 per day (a = 1.73·t, reaching ~17 by day 10, looks shallower) or the line ending at 60% of chart height. Confirm.
+- Chart geometry (SVG viewBox 0 0 360 330): plot area x 50-346, y 14-286. X domain 0-10 (ticks 0,2,4,6,8,10). Y domain -12.5 to 22.5 (ticks -10,-5,0,5,10,15,20; zero line emphasised, minus signs as "−"). Axis labels: "Adoration (a)" rotated on the left, "Time (t)" at bottom. Grid colour var(--grid): light #e9d3ee, dark #4a3358. Axes/ticks in muted colour; tick text Fredoka 12.5px; axis labels 600 13.5px.
+- Curve/line: accent colour, 3.4px, round caps, DRAWS IN over 1.8s on load (stroke-dashoffset with pathLength=1), clipped to the plot area.
+- Marker: accent dot r 6.5 with white 2px ring, fixed at t = 2 (a = f(2) ≈ 13.2), label "(t, f(t))" (600 13px) just below-right of the dot.
+- Built with plain inline SVG + JS (no chart library). Constants at top of script: X0, X1, Y0, Y1, AMIN, AMAX, TMAX, K, T0.
+
+3. CHANGES TO EXISTING PAGES (v2)
+- Landing page: "📊 Graphs of Us" button now ENABLED (solid pill, links to us/); no more "coming soon".
+- Landing page: boy made taller again (scale 1.07 -> 1.14 about his feet; his right-hand end point adjusted so the hands still meet; SVG viewBox now 0 -30 240 240 to avoid clipping his hair).
+- Birthday page: no changes in v2 yet (browser tab title was already changed to "Everything Us 💖" in v1).
+
+4. UPLOAD CHECKLIST (GitHub, repo root)
+- index.html (landing, replace old one)
+- birthday/index.html (type this path as the file name when uploading/renaming; creates the folder)
+- us/index.html (from us.html)
+- Pages: Settings > Pages > Deploy from a branch > main > / (root). Changes can take up to ~10 min. 404 checklist: exact file names (lowercase), files in right folders, repo public, link matches repo name.
+
+5. OPEN ITEMS / IDEAS FOR NEXT SESSION
+- Add more tabs/graphs on the Graphs of Us page (fill the "more soon…" tab): e.g. his adoration, timeline of milestones, shared favourites, made-up fun stats. Keep data safe for a public page.
+- "K" stays as K (decided). Confirm whether to use a real formula/data for f(t).
+- Confirm the "60" interpretation (degrees vs other).
+- Decide on the rename to everything-us (org + repo) and update any shared links/README.
+- Optional: "← Home" button on the birthday page; fix any layout issues found on a real phone (not yet tested: arc title, couple SVG details, chart labels, card height vs bottom avatar on small screens).
+- Optional: page-wide dark/light check, README refresh for the new structure.
+- PASSWORD / PRIVACY: DEFERRED ("leave out password for now"). Until then the whole site + repo are PUBLIC: no sensitive content. Plan when wanted: encrypt each page with StatiCrypt (AES-256, WebCrypto, 600k PBKDF2 iterations; online tool robinmoisson.github.io/staticrypt), one shared passphrase of 16+ characters (no names/dates), embed images inside the pages, upload ONLY encrypted files to a NEW public repo (old repo history keeps plain versions), keep originals + these notes in a separate PRIVATE repo.
+- Next content to add: more graphs, images in relevant sections, new sections (details to be decided).
