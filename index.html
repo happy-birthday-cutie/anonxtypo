@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Everything Us 💖</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Shrikhand&display=swap">
+<style>
+:root{--bg1:#ffe3ef;--bg2:#e9ddff;--ink:#5a2a55;--accent:#ff5c9a;--shadow:#7a2e6e;--card:#ffffffee;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1530;--bg2:#1b1738;--ink:#ffe6f3;--accent:#ff7ab0;--shadow:#b0407f;--card:#3a2347ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a1530;--bg2:#1b1738;--ink:#ffe6f3;--accent:#ff7ab0;--shadow:#b0407f;--card:#3a2347ee;color-scheme:dark}
+html,body{min-height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;text-align:center;overflow-x:hidden}
+.bg{position:fixed;bottom:-40px;opacity:.35;font-size:22px;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+main{position:relative;z-index:2;max-width:420px;margin:0 auto;padding:28px 20px 40px}
+.title{width:100%;max-width:400px;height:auto;overflow:visible}
+.title text{font-family:"Shrikhand","Pacifico",cursive;font-size:56px}
+.couple{width:70%;max-width:240px;height:auto;margin-top:-14px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.couple *{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.couple .fill{fill:var(--card)}
+.couple .dot{fill:var(--ink);stroke:none}
+.couple .tee{fill:#b784f0}
+.couple .pants{fill:#7f95e0}
+.couple .dress{fill:#ff8fbd}
+.couple .glass{stroke-width:2.5}
+.sub{margin:6px 0 24px;font-size:18px;opacity:.85}
+.btns{display:flex;flex-direction:column;gap:14px;align-items:center}
+a.btn{display:block;width:100%;max-width:300px;box-sizing:border-box;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:15px 24px;font:600 20px "Fredoka",system-ui,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+a.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+a.btn.soon{background:var(--card);color:var(--ink);border:3px dashed var(--accent);box-shadow:none;pointer-events:none}
+a.btn small{display:block;font-size:13px;font-weight:400;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <svg class="title" viewBox="0 0 400 230" role="img" aria-label="Everything Us">
+    <defs><path id="arc" d="M 30 220 A 170 170 0 0 1 370 220"/></defs>
+    <text transform="translate(3,5)" fill="var(--shadow)" text-anchor="middle"><textPath href="#arc" startOffset="50%">Everything Us</textPath></text>
+    <text fill="var(--accent)" text-anchor="middle"><textPath href="#arc" startOffset="50%">Everything Us</textPath></text>
+  </svg>
+
+  <svg class="couple" viewBox="0 -30 240 240" role="img" aria-label="A girl and a boy holding hands">
+    <!-- boy -->
+    <g transform="translate(70 186) scale(1.14) translate(-70 -186)">
+    <path d="M59 2 L70 13 L81 2"/>
+    <circle class="fill" cx="70" cy="34" r="20"/>
+    <circle class="dot" cx="63" cy="31" r="2.5"/><circle class="dot" cx="77" cy="31" r="2.5"/>
+    <path d="M62 40 Q70 47 78 40" stroke-width="3"/>
+    <path d="M47 76 L38 114 M93 74 L114 125.5"/>
+    <path class="pants" d="M58 108 H82 L84 184 H72 L70 136 L68 184 H56 Z"/>
+    <path class="tee" d="M58 56 H82 L96 66 L90 78 L82 72 V112 H58 V72 L50 78 L44 66 Z"/>
+    <path d="M52 188 H68 M72 188 H88"/>
+    </g>
+    <!-- girl -->
+    <circle class="fill" cx="170" cy="48" r="20"/>
+    <circle class="dot" cx="163" cy="45" r="2.5"/><circle class="dot" cx="177" cy="45" r="2.5"/>
+    <path d="M162 54 Q170 61 178 54" stroke-width="3"/>
+    <circle class="glass" cx="163" cy="45" r="6.5"/><circle class="glass" cx="177" cy="45" r="6.5"/>
+    <path class="glass" d="M156.5 45 L152 43 M183.5 45 L188 43"/>
+    <path d="M186 36 Q202 38 198 56 M154 36 Q138 38 142 56"/>
+    <path class="dress" d="M170 70 L146 140 H194 Z"/>
+    <path d="M160 140 L158 186 M180 140 L182 186 M170 88 L123 117 M170 88 L198 114"/>
+    <circle class="dot" cx="120" cy="118" r="5"/>
+    <text x="187" y="36" text-anchor="middle" font-size="14" style="stroke:none;fill:initial">🎀</text>
+    <text x="153" y="36" text-anchor="middle" font-size="14" style="stroke:none;fill:initial">🎀</text>
+  </svg>
+
+  <p class="sub">a little corner of the internet, just for us</p>
+
+  <div class="btns">
+    <a class="btn" href="birthday/">🎂 Birthday</a>
+    <a class="btn" href="us/">📊 Graphs of Us</a>
+  </div>
+</main>
+<script>
+["💗","💕","✨","🌸"].forEach(function(e){
+  for(var k=0;k<4;k++){
+    var b = document.createElement("div");
+    b.className = "bg"; b.textContent = e;
+    b.style.left = Math.random()*100 + "vw";
+    b.style.animationDuration = (12 + Math.random()*10) + "s";
+    b.style.animationDelay = -Math.random()*15 + "s";
+    document.body.appendChild(b);
+  }
+});
+</script>
+</body>
+</html>
